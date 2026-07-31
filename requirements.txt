@@ -1,0 +1,32 @@
+# --- Orchestration -----------------------------------------------------
+langgraph>=0.2.0            # State graph orchestration - the heart of the app (Rule 10)
+langchain>=0.3.0            # Shared primitives (messages, output parsers) used across agents
+langchain-groq>=0.2.0       # LangChain-native Groq chat model integration
+
+# --- LLM + Search providers (always accessed through our own wrappers) --
+groq>=0.11.0                # Underlying Groq SDK, isolated behind utils/ wrapper (Rule 9)
+tavily-python>=0.5.0        # Underlying Tavily SDK, isolated behind tools/ wrapper (Rule 9)
+
+# --- Memory ---------------------------------------------------------------
+chromadb>=0.5.0              # Vector store backing both Shared Memory and RAG collections
+
+# --- Data contracts ---------------------------------------------------------
+pydantic>=2.7.0              # Typed models for every agent output + shared graph state
+pydantic-settings>=2.3.0     # Typed, validated environment-variable config (config/)
+
+# --- Reliability ------------------------------------------------------------
+tenacity>=8.3.0               # Retry + exponential backoff, used by every external-dependency wrapper
+
+# --- Observability -----------------------------------------------------------
+structlog>=24.1.0              # Structured logging (per-agent name, duration, confidence, retries)
+
+# --- UI ----------------------------------------------------------------------
+streamlit>=1.37.0               # Three-page UI: Startup Idea / Agent Monitor / Final Report
+
+# --- Environment --------------------------------------------------------------
+python-dotenv>=1.0.1              # Loads .env for local development
+
+# --- Testing (Phase 8) -----------------------------------------------------
+pytest>=8.2.0
+pytest-asyncio>=0.23.7
+pytest-mock>=3.14.0
