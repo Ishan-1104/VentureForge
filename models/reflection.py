@@ -103,3 +103,28 @@ class ReflectionResult(BaseModel):
                     f"{allowed_target!r} at this checkpoint."
                 )
         return self
+
+    
+class JudgeAssessment(BaseModel):
+    """
+    Structured output of the judge's own LLM call (Phase 6).
+
+    Intentionally a *smaller* schema than ReflectionResult: the judge
+    produces only the four rubric sub-scores plus its qualitative
+    findings. It never produces `confidence` (computed deterministically
+    in code - workflow/rubric.py), `passed`, `route_to`, or any
+    loop-breaker bookkeeping - those are routing decisions the
+    deterministic policy in workflow/reflection.py makes, not the LLM.
+    """
+
+    sub_scores: ConfidenceSubScores = Field(
+        ..., description="The four rubric sub-scores this judge call is responsible for."
+    )
+    failed_checks: list[str] = Field(
+        default_factory=list,
+        description="Named issues found, e.g. 'missing_required_field:risks', "
+        "'contradiction:pricing_vs_market_gap'. Empty if none.",
+    )
+    critique: str = Field(
+        ..., description="Specific, actionable critique the original agent could act on."
+    )
